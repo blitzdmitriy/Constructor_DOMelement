@@ -18,14 +18,38 @@ function DomElement(selector, height, width, bg, fontSize) {
         }
 
         element.style.cssText = `height:${this.height}; width:${this.width}; background:${this.bg}; font-size:${this.fontSize}`
-        element.textContent = 'Внутрь созданного блока записывать любой текст. Метод записи может быть любым.'
+        element.textContent = '123.'
 
         return element
     }
 }
 
-const message1 = new DomElement('.message', '100px', '200px', 'red', '18px')
-document.querySelector('body').append(message1.createElement())
+const message1 = new DomElement('.message', '100px', '100px', 'yellow', '18px')
+const message1Element = message1.createElement()
+document.querySelector('body').append(message1Element)
+message1Element.style.position = 'absolute'
+message1Element.style.left = '0px'
+message1Element.style.top = '0px'
 
-const message2 = new DomElement('#message', '200px', '100px', 'green', '12px')
-document.querySelector('body').append(message2.createElement())
+
+
+
+document.addEventListener('keydown', (e) =>{
+    if (e.key == 'ArrowLeft') {
+        message1Element.style.left = parseFloat(message1Element.style.left) - 10 +'px'
+    }
+    if (e.key == 'ArrowRight') {
+        message1Element.style.left = parseFloat(message1Element.style.left) + 10 + 'px'
+    }
+    if (e.key == 'ArrowUp') {
+        message1Element.style.top = parseFloat(message1Element.style.top) - 10 + 'px'
+    }
+    if (e.key == 'ArrowDown') {
+        message1Element.style.top = parseFloat(message1Element.style.top) + 10 + 'px'
+    }
+
+    
+    
+
+})
+
